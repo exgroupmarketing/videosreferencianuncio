@@ -39,13 +39,12 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.08;marg
 
 <style>
 .fmt{padding:48px 0 8px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:24px}
-@media(max-width:760px){.head{grid-template-columns:1fr;gap:14px}}
+.head{margin-bottom:24px;max-width:760px}
 .tag{display:inline-block;color:var(--gold);font-weight:600;font-size:14px;border:1px solid var(--brown);border-radius:6px;padding:3px 10px;margin-bottom:12px}
 .head h2{font-size:clamp(28px,4.4vw,40px)}
 .head p{color:var(--mut);margin:12px 0 0}
-.head ul{margin:0;padding:18px 18px 18px 36px;background:var(--card);border-radius:14px;border-left:3px solid var(--gold)}
-.head li{margin:5px 0}
+.tips{margin:18px 0 0;padding:18px 18px 18px 36px;background:var(--card);border-radius:14px;border-left:3px solid var(--gold);max-width:760px}
+.tips li{margin:5px 0}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--brown) transparent}
 .row figure{flex:0 0 clamp(200px,24vw,250px);margin:0;scroll-snap-align:start}
 .row video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block;border:1px solid var(--line)}
@@ -58,8 +57,8 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.08;marg
 
 <style>
 .fot{padding:48px 0 8px}
-.fot .head ul{list-style:none;padding-left:18px}
-.fot .head li b{color:var(--gold)}
+.fot .tips{list-style:none;padding-left:18px}
+.fot .tips li b{color:var(--gold)}
 .pics{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--brown) transparent}
 .pics figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
 .pics img{height:clamp(260px,40vw,380px);width:auto;border-radius:12px;display:block;border:1px solid var(--line)}
@@ -67,10 +66,10 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.08;marg
 .pics figcaption b{color:var(--ink);font-weight:600}
 </style>
 <section class="w fot" id="fotos">
-<div class="head"><div><span class="tag">Fotos</span><h2>Fotos de referência</h2><p>Além do vídeo, mande fotos do carro nesses ângulos. São elas que viram o carrossel e os criativos do anúncio.</p></div>
-<ul><li><b>1.</b> Frente, com a fachada da loja atrás</li><li><b>2.</b> Diagonal da frente</li><li><b>3.</b> Diagonal de trás</li><li><b>4.</b> Painel, de perto</li><li><b>5.</b> Interior visto da porta</li><li>Celular na altura do farol, placa tampada e carro limpo</li></ul></div>
+<div class="head"><div><span class="tag">Fotos</span><h2>Fotos de referência</h2><p>Além do vídeo, mande fotos do carro nesses ângulos. São elas que viram o carrossel e os criativos do anúncio.</p></div></div>
 <div class="pics" id="pics"></div>
 <div class="nav"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div>
+<ul class="tips"><li><b>1.</b> Frente, com a fachada da loja atrás</li><li><b>2.</b> Diagonal da frente</li><li><b>3.</b> Diagonal de trás</li><li><b>4.</b> Painel, de perto</li><li><b>5.</b> Interior visto da porta</li><li>Celular na altura do farol, placa tampada e carro limpo</li></ul>
 </section>
 
 <style>
@@ -127,7 +126,7 @@ v:[['strada','Fiat Strada 2016'],['argo','Fiat Argo 2023'],['elantra','Hyundai E
 {id:'formato-2',tag:'Formato 2',t:'Tour do carro com ficha na tela',d:'Ninguém precisa aparecer. A câmera passeia devagar em volta e por dentro do carro e as informações ficam escritas na tela. Ótimo pra quem não gosta de gravar falando.',p:['Grave andando devagar em volta do carro, sem trancos','Mostre frente, lateral, traseira, painel e bancos','Pode narrar sem aparecer ou deixar só a imagem','Mande junto por escrito: modelo, ano, km, entrada e valor','Duração: 20 a 40 segundos'],
 v:[['onix-lt','Chevrolet Onix LT 2020'],['celta','Chevrolet Celta 2015'],['t-cross','VW T-Cross 2020'],['frontier','Nissan Frontier 2021'],['mobi-kwid','Mobi e Kwid 2025']]}
 ];
-document.getElementById('fmts').innerHTML=fmts.map(f=>`<section class="fmt" id="${f.id}"><div class="head"><div><span class="tag">${f.tag}</span><h2>${f.t}</h2><p>${f.d}</p></div><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row">${f.v.map(v=>`<figure><video src="videos/${v[0]}.mp4" poster="videos/${v[0]}.jpg" controls playsinline preload="none"></video><figcaption>${v[1]}</figcaption></figure>`).join('')}</div><div class="nav"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div></section>`).join('');
+document.getElementById('fmts').innerHTML=fmts.map(f=>`<section class="fmt" id="${f.id}"><div class="head"><div><span class="tag">${f.tag}</span><h2>${f.t}</h2><p>${f.d}</p></div></div><div class="row">${f.v.map(v=>`<figure><video src="videos/${v[0]}.mp4" poster="videos/${v[0]}.jpg" controls playsinline preload="none"></video><figcaption>${v[1]}</figcaption></figure>`).join('')}</div><div class="nav"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div><ul class="tips">${f.p.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
 document.querySelectorAll('.fmt').forEach(s=>{const r=s.querySelector('.row');s.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.d*r.clientWidth*.8,behavior:'smooth'}))});
 document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 
